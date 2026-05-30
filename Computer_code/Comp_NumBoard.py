@@ -47,3 +47,4 @@ def NumBoard(x):
         win32api.keybd_event(win32con.VK_RETURN,x)
     elif x == 42:
         __main__.Mode = 0
+    #Hallo
