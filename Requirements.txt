@@ -1,0 +1,4 @@
+serial
+pywin32
+pynput
+infi.systray

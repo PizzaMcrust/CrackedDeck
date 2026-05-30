@@ -2,6 +2,8 @@ import serial
 from collections import deque
 import time
 import Functions.micCode as micCode
+
+
 ser = serial.Serial('COM3', 115200, timeout=1)  # Adjust 'COM3' to your Arduino's port
 audio_buffer = deque(maxlen=500)
 time.sleep(2)  # Wait for Arduino reset after opening port
@@ -38,7 +40,7 @@ while True:
 
         # optional debug
         #print("Audio:", audio) if audio > 25 and audio < 40 else None  # or send to sound output
-
+        #micCode.arduino_mic()  # Start mic processing (this will block, so it should be in a separate thread or process)
     # ---------- KEYS ----------
     elif tag == 0xBB:
         key_byte = ser.read(1)
@@ -47,10 +49,10 @@ while True:
         key = key_byte[0]
 
         key_char = chr(key)
-
         if Mode == 0:
             import Comp_MonoBoard
             Comp_MonoBoard.MonoBoard(key)
+            
 
         elif    Mode == 1:
             import Comp_NumBoard
