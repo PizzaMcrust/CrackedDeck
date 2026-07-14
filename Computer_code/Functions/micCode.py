@@ -1,39 +1,37 @@
-import serial
-import pyaudio
-import __main__ as main  # Use the same serial connection from main.py 
-def arduino_mic():
+# import serial
+# import pyaudio
+# import __main__ as main  # Use the same serial connection from main.py 
+# def arduino_mic():
+#     RATE = 8000
+#     CHUNK = 256
 
+#     p = pyaudio.PyAudio()
 
-    RATE = 8000
-    CHUNK = 256
+#     stream = p.open(format=pyaudio.paUInt8,
+#                     channels=1,
+#                     rate=RATE,
+#                     output=True)
 
-    p = pyaudio.PyAudio()
+#     buffer = bytearray()
 
-    stream = p.open(format=pyaudio.paUInt8,
-                    channels=1,
-                    rate=RATE,
-                    output=True)
+#     print("Arduino mic started...")
 
-    buffer = bytearray()
+#     while True:
 
-    print("Arduino mic started...")
+#         tag = main.ser.read(1)
+#         if not tag:
+#             continue
 
-    while True:
+#         # expecting audio tag
+#         if tag[0] != 0xAA:
+#             continue
 
-        tag = main.ser.read(1)
-        if not tag:
-            continue
+#         sample = main.ser.read(1)
+#         if not sample:
+#             continue
 
-        # expecting audio tag
-        if tag[0] != 0xAA:
-            continue
+#         buffer += sample
 
-        sample = main.ser.read(1)
-        if not sample:
-            continue
-
-        buffer += sample
-
-        if len(buffer) >= CHUNK:
-            stream.write(bytes(buffer))
-            buffer.clear()
+#         if len(buffer) >= CHUNK:
+#             stream.write(bytes(buffer))
+#             buffer.clear()
