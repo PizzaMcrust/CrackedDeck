@@ -1,7 +1,10 @@
-from infi.systray import SysTrayIcon
-import subprocess
 import sys
 import os
+import win32event
+import win32api
+import winerror
+from infi.systray import SysTrayIcon
+import subprocess
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 main_proc = None
@@ -17,22 +20,21 @@ def on_quit(systray):
     global main_proc
     # stop the main program when tray exits
     if main_proc is not None and main_proc.poll() is None:
-        main_proc.terminate()     # or main_proc.kill()
-        # optionally wait a bit:6
-        # main_proc.wait(timeout=5)
+        main_proc.terminate()
 
+
+#This variable is used to declare multiple functions and operations to the system tray icon
 menu_options = (
     ("Run Main Program", None, run_main_program),
 )
 
 systray = SysTrayIcon(
-    "C:\\Users\\stand\\Documents\\Programs\\Cracked-deckIcos\\telePhone.ico",
+    r"C:\Users\stand\Documents\Programs\Cracked-deck\Icos\telePhone.ico",
     "Cracked Deck",
     menu_options,
-    on_quit=on_quit,  # hook quit
+    on_quit=on_quit
 )
 
-# Run once automatically on startup
 run_main_program()
 
 # Keep tray icon running

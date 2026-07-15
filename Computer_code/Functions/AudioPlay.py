@@ -1,9 +1,9 @@
-import pyaudio
-from pygame import mixer
-from pydub import AudioSegment
-from pydub.playback import play
-import time
-import io
+# import pyaudio
+# from pygame import mixer
+# from pydub import AudioSegment
+# from pydub.playback import play
+# import time
+# import io
 
 # def playsound(file_path, target_device_name="CABLE Input (VB-Audio Virtual Cable)"):
     
