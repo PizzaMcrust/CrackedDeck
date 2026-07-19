@@ -72,7 +72,7 @@ void loop(){
     int deckTone = activeRow + activeCol;
 
     tone(10, deckTone, 50);
-  }
+  
   if (now - lastAudioIn >= audioInterval){
     lastAudioIn = now;
 
@@ -84,9 +84,8 @@ void loop(){
     packet.checksum = packet.payload.audioSample + packet.payload.buttonValue;
 
     Serial.write((uint8_t*)&packet, sizeof(deckPacket));
-  
+    }
   }
-
   // if(k) Serial.write(k), tone(10, 1010, 30);
   // Serial.print(k + "\n");
 }
