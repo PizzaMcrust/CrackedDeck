@@ -18,6 +18,8 @@ byte rowPins[ROWS] = {2,3,4,5};
 byte colPins[COLS] = {6,7,8,9};
 
 Keypad keypad = Keypad(makeKeymap(keys), rowPins, colPins, ROWS, COLS);
+int rowTones[ROWS] = {497, 570, 652, 741};
+int colTones[COLS] = {1009, 1136, 1277, 1433};
 
 bool buttonPressed = false;
 
@@ -54,8 +56,23 @@ void loop(){
   unsigned long now = millis();
   char k = keypad.getKey();
 
-  if(k) tone(10, 1010, 30);
+  if (k){
+    int activeRow;
+    int activeCol;
 
+    for(int row = 0; row < ROWS; row++){
+      for(int col = 0; col < COLS; col++){
+        if(keys[row][col] == k) {
+          activeRow = rowTones[row];
+          activeCol = colTones[col];
+          break;
+        }
+      }
+    }
+    int deckTone = activeRow + activeCol;
+
+    tone(10, deckTone, 50);
+  }
   if (now - lastAudioIn >= audioInterval){
     lastAudioIn = now;
 
@@ -70,7 +87,6 @@ void loop(){
   
   }
 
-  
   // if(k) Serial.write(k), tone(10, 1010, 30);
   // Serial.print(k + "\n");
 }
