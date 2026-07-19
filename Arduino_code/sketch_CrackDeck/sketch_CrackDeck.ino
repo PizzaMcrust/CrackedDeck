@@ -19,18 +19,20 @@ byte colPins[COLS] = {6,7,8,9};
 
 Keypad keypad = Keypad(makeKeymap(keys), rowPins, colPins, ROWS, COLS);
 
+bool buttonPressed = false;
+
 //Audio Timing
-unsigned long lastAudio = 0;
+unsigned long lastAudioIn = 0;
 const int audioInterval = 1;
 
 #pragma pack(push, 1)
 /*header: Syncro Byte
   Cargo: Data
-  Tail: End of Frame
+  Tail: Error Check(Unnecessary ngl).End of Frame
 */
 struct deckPayload {
   uint8_t audioSample;
-  uint8_t buttonState;
+  uint8_t buttonValue;
 };
 
 struct deckPacket{
@@ -41,6 +43,7 @@ struct deckPacket{
 };
 #pragma pack(pop)
 
+
 void setup(){ 
   pinMode(ledpin, OUTPUT);
   digitalWrite(ledpin, HIGH);
@@ -48,8 +51,26 @@ void setup(){
 
   }
 void loop(){
-
+  unsigned long now = millis();
   char k = keypad.getKey();
-  if(k) Serial.write(k), tone(10, 1010, 30);
+
+  if(k) tone(10, 1010, 30);
+
+  if (now - lastAudioIn >= audioInterval){
+    lastAudioIn = now;
+
+    deckPacket packet;
+
+    packet.payload.audioSample = analogRead(A0);
+    packet.payload.buttonValue = k ? k : 0;
+
+    packet.checksum = packet.payload.audioSample + packet.payload.buttonValue;
+
+    Serial.write((uint8_t*)&packet, sizeof(deckPacket));
   
+  }
+
+  
+  // if(k) Serial.write(k), tone(10, 1010, 30);
+  // Serial.print(k + "\n");
 }
